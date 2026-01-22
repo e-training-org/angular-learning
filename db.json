@@ -1,0 +1,78 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop",
+      "price": 999,
+      "category": "Electronics"
+    },
+    {
+      "id": 2,
+      "name": "Phone",
+      "price": 599,
+      "category": "Electronics"
+    },
+    {
+      "id": 3,
+      "name": "Desk",
+      "price": 299,
+      "category": "Furniture"
+    },
+    {
+      "id": "ed92",
+      "email": "",
+      "pasword": ""
+    },
+    {
+      "id": "d92c",
+      "email": "",
+      "pasword": ""
+    },
+    {
+      "id": "8f25",
+      "email": "",
+      "pasword": ""
+    },
+    {
+      "id": "21d2",
+      "email": "",
+      "pasword": ""
+    },
+    {
+      "id": "d5b1",
+      "email": "",
+      "pasword": ""
+    },
+    {
+      "id": "df3b",
+      "email": "",
+      "pasword": ""
+    },
+    {
+      "id": "c44a",
+      "email": "",
+      "pasword": ""
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@example.com"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "productId": 1,
+      "quantity": 2,
+      "total": 1998
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+#app_root {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0.7rem 0.5rem;
+}
+
+.active {
+  background-color: red;
+}

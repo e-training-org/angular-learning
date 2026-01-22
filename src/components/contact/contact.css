@@ -1,0 +1,18 @@
+.contact-wrapper {
+  display: flex;
+}
+
+.left-content {
+  flex: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-right: 1px solid gray;
+  min-height: calc(100vh - 50px);
+  padding: 1rem;
+}
+
+.right-content {
+  flex: 80%;
+  padding: 1rem;
+}

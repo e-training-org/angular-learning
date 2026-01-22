@@ -1,0 +1,9 @@
+<div>
+  <form (ngSubmit)="submit()" #sampleForm="ngForm">
+    <input type="text" #nameAttrib="ngModel" name="name" [(ngModel)]="user.name" required />
+    <input type="number" name="age" [(ngModel)]="user.age" required />
+    <p>Form valid: {{ sampleForm.valid }}</p>
+    <p>Name valid: {{ nameAttrib.valid }}</p>
+    <button [disabled]="sampleForm.invalid" type="submit">send</button>
+  </form>
+</div>
