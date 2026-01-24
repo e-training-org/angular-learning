@@ -1,1 +1,70 @@
-<p>contact-home!</p>
+<form [formGroup]="contactForm" (ngSubmit)="submitForm()">
+  <input formControlName="name" type="text" placeholder="Enter name" />
+  @if (contactFormControls['name'].touched && contactFormControls['name'].errors?.['required']) {
+    <p>{{ getMessage('name') }}</p>
+  }
+  <input formControlName="email" type="email" placeholder="Enter email" />
+  @if (contactFormControls['email'].touched && contactFormControls['email'].errors?.['required']) {
+    <p>Email is required</p>
+  }
+  @if (contactFormControls['email'].touched && contactFormControls['email'].errors?.['email']) {
+    <p>Please enter a valid email</p>
+  }
+  <input formControlName="age" type="number" placeholder="Enter age" />
+  @if (contactFormControls['age'].touched && contactFormControls['age'].errors?.['required']) {
+    <p>Age is required</p>
+  }
+  @if (contactFormControls['age'].touched && contactFormControls['age'].errors?.['minimumAge']) {
+    <p>You must be at least 20 years old</p>
+  }
+
+  <h3>Phone Numbers</h3>
+
+  <p role="button" style="cursor: pointer; color: green" (click)="addPhoneNumber()">Add Phone</p>
+
+  <div formArrayName="phoneNumbers" style="display: grid; gap: 15px">
+    @for (phone of phoneNumbersArray.controls; track $index) {
+      <div [formGroupName]="$index" style="display: flex; gap: 10px; align-items: center">
+        <div>
+          <input formControlName="number" type="tel" placeholder="Phone Number" />
+          @if (
+            phoneNumbersArray.at($index).get('number')?.errors?.['required'] &&
+            phoneNumbersArray.at($index).get('number')?.touched
+          ) {
+            <p>Phone number is required</p>
+          }
+        </div>
+        <select formControlName="type">
+          <option value="mobile">Mobile</option>
+          <option value="home">Home</option>
+          <option value="work">Work</option>
+        </select>
+
+        <p role="button" style="cursor: pointer; color: red" (click)="removePhoneNumber($index)">
+          Remove
+        </p>
+      </div>
+    }
+  </div>
+
+  @if (phoneNumbersArray.length === 0) {
+    <p>No phone numbers added yet</p>
+  }
+  <button [disabled]="disabled" type="submit">Submit</button>
+</form>
+
+<!-- <div style="display: flex; align-items: center; gap: 10px">
+  <input placeholder="search data" type="text" [formControl]="searchCtrl" />
+  @if (isSearchInvalid) {
+    <p>please enter value</p>
+  }
+  <button [disabled]="isSearchInvalid" (click)="searchProduct()">go</button>
+</div>
+@if (searchCtrl.errors?.['email']) {
+  <p>Please enter a valid email</p>
+}
+<form [formGroup]="userForm">
+  <input formControlName="firstName" />
+  <input formControlName="lastName" />
+  <button>{{ userForm.valid }}</button>
+</form> -->
