@@ -5,3 +5,8 @@ export const timeAgo = (date: Date) => {
 export const formatDate = (date: Date, format: string) => {
   return date.toDateString();
 };
+
+export enum roleEnum {
+  admin = 'officer',
+  user = 'user',
+}

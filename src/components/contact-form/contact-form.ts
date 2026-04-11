@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -9,6 +9,9 @@ import {
 } from '@angular/forms';
 import { minimumAgeValidator } from '../../validators/minimunAge.validator';
 import { CommonModule } from '@angular/common';
+import { debounceTime, distinctUntilChanged, filter, Subject, Subscription, takeUntil } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Sample } from '../../services/sample';
 
 @Component({
   selector: 'app-contact-form',
@@ -16,18 +19,26 @@ import { CommonModule } from '@angular/common';
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.css',
 })
-export class ContactForm implements OnInit {
+export class ContactForm implements OnInit, OnDestroy {
   searchCtrl = new FormControl('', [Validators.required, Validators.email]);
   // userForm = new FormGroup({
   //   firstName: new FormControl('joe', [Validators.required, Validators.min(4)]),
   //   lastName: new FormControl('jill', Validators.required),
   // });
-
+  destroy$ = new Subject<void>();
   fb = inject(FormBuilder);
-  userForm = this.fb.group({
-    firstName: ['', Validators.required],
-    lastName: ['', Validators.required],
-  });
+  userForm!: FormGroup<{
+    username: FormControl<string | null>;
+    email: FormControl<string | null>;
+    age: FormControl<number | null>;
+    isActive: FormControl<boolean | null>;
+  }>;
+  sampleService = inject(Sample);
+
+  message$ = this.sampleService.accessUser$;
+
+  private Subscription!: Subscription;
+  private allSubscriptions = new Subscription();
 
   contactForm!: FormGroup;
 
@@ -35,6 +46,14 @@ export class ContactForm implements OnInit {
     this.buildForm();
     console.log(this.contactForm.value);
     this.listenToSearch();
+
+    this.userForm = this.fb.group({
+      username: [''],
+      email: [''],
+      age: [0],
+      isActive: [true],
+    });
+    this.userForm.controls.age;
   }
 
   buildForm() {
@@ -49,14 +68,33 @@ export class ContactForm implements OnInit {
     );
   }
 
+  listenToUser() {
+    const products = [
+      {
+        id: 1,
+        name: 'Laptop',
+        price: 999,
+        category: 'Electronics',
+      },
+      {
+        id: 2,
+        name: 'Phone',
+        price: 599,
+        category: 'Electronics',
+      },
+    ];
+  }
+
   get contactFormControls() {
     return this.contactForm.controls;
   }
 
   listenToSearch() {
-    this.searchCtrl.valueChanges.subscribe((data) => {
-      console.log(data);
-    });
+    this.allSubscriptions.add(
+      this.searchCtrl.valueChanges
+        .pipe(debounceTime(500), distinctUntilChanged(), takeUntilDestroyed())
+        .subscribe((data) => {}),
+    );
   }
 
   submitForm() {
@@ -145,10 +183,10 @@ export class ContactForm implements OnInit {
 
   update() {
     //updating an existing form values
-    this.userForm.setValue({
-      firstName: 'jooo',
-      lastName: 'sdd',
-    });
+    // this.userForm.setValue({
+    //   firstName: 'jooo',
+    //   lastName: 'sdd',
+    // });
     //updating an item in a form array
     this.phoneNumbersArray.at(1).patchValue({ type: '', number: '' });
   }
@@ -161,5 +199,9 @@ export class ContactForm implements OnInit {
     }
 
     return error;
+  }
+
+  ngOnDestroy(): void {
+    console.log('');
   }
 }

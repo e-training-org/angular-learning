@@ -48,9 +48,16 @@ export class App {
     }
   }
 
+  getCurrentTime() {
+    console.log('called');
+    return new Date().toLocaleTimeString();
+  }
+
   modifyDate(date: Date) {
     return timeAgo(date);
   }
+
+  nop() {}
 
   submit() {
     const data = timeAgo(new Date());

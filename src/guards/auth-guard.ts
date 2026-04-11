@@ -7,5 +7,5 @@ export const authGuard: CanActivateFn = (route, state) => {
   if (isAuthenticated) {
     return true;
   }
-  return router.navigate(['/unauthorized']);
+  return router.parseUrl('/unauthorized');
 };

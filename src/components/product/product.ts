@@ -31,19 +31,7 @@ export class Product implements OnInit {
   }
 
   getAllProducts() {
-    this.sampleService
-      .getProducts()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: any) => {
-          this.selectedProduct.set(data[0]);
-          console.log(this.selectedProduct);
-          //this.cdr.detectChanges();
-        },
-        error: (err) => {
-          console.error('Error fetching products', err);
-        },
-      });
+    //this.sampleService.getProducts();
   }
 
   submit() {
